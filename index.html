@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>API <span>Playground</span></h1>
+            <p>Explore public APIs with live, asynchronous data fetching</p>
+        </header>
+
+        <main class="grid">
+            <!-- Card 1: Dog Finder -->
+            <article class="card" id="card-dog">
+                <span class="card-badge">Animal</span>
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.172a4 4 0 0 1 5.656 5.656L10 16.485 4.343 10.83a4 4 0 0 1 5.657-5.657z"></path></svg>
+                        Dog Finder
+                    </h2>
+                    <p>Fetches a random cute dog from dog.ceo</p>
+                </div>
+                <div class="card-content" id="content-dog">
+                    <div class="empty-state">Ready to fetch a dog!</div>
+                </div>
+                <div class="card-footer">
+                    <button id="btn-dog">Fetch Dog</button>
+                </div>
+            </article>
+
+            <!-- Card 2: Joke Generator -->
+            <article class="card" id="card-joke">
+                <span class="card-badge">Humor</span>
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                        Joke Gen
+                    </h2>
+                    <p>Gets a random joke to lighten the mood</p>
+                </div>
+                <div class="card-content" id="content-joke">
+                    <div class="empty-state">Ready for a laugh?</div>
+                </div>
+                <div class="card-footer">
+                    <button id="btn-joke">Tell Me a Joke</button>
+                </div>
+            </article>
+
+            <!-- Card 3: Random User -->
+            <article class="card" id="card-user">
+                <span class="card-badge">Identity</span>
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Random User
+                    </h2>
+                    <p>Generates a completely fake user profile</p>
+                </div>
+                <div class="card-content" id="content-user">
+                    <div class="empty-state">Waiting for identity...</div>
+                </div>
+                <div class="card-footer">
+                    <button id="btn-user">Generate User</button>
+                </div>
+            </article>
+
+            <!-- Card 4: University Finder -->
+            <article class="card" id="card-uni">
+                <span class="card-badge">Education</span>
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                        University Finder
+                    </h2>
+                    <p>Search institutions by random country</p>
+                </div>
+                <div class="card-content" id="content-uni">
+                    <div class="empty-state">Ready to study...</div>
+                </div>
+                <div class="card-footer">
+                    <button id="btn-uni">Find Universities</button>
+                </div>
+            </article>
+
+            <!-- Card 5: Advice Slip -->
+            <article class="card" id="card-advice">
+                <span class="card-badge">Wisdom</span>
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12c0-2.4 1-4.8 2.8-6.4C6.2 4.2 8.4 3 11 2.2"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        Daily Advice
+                    </h2>
+                    <p>Wisdom from the Advice Slip API</p>
+                </div>
+                <div class="card-content" id="content-advice">
+                    <div class="empty-state">Need some wisdom?</div>
+                </div>
+                <div class="card-footer">
+                    <button id="btn-advice">Get Advice</button>
+                </div>
+            </article>
+
+            <!-- Card 6: PokeFinder -->
+            <article class="card" id="card-poke">
+                <span class="card-badge">Game</span>
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle><line x1="2" y1="12" x2="9" y2="12"></line><line x1="15" y1="12" x2="22" y2="12"></line></svg>
+                        PokeFinder
+                    </h2>
+                    <p>Discover a random Pokemon from PokeAPI</p>
+                </div>
+                <div class="card-content" id="content-poke">
+                    <div class="empty-state">Catch 'em all...</div>
+                </div>
+                <div class="card-footer">
+                    <button id="btn-poke">Find Pokemon</button>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
