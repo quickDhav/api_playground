@@ -3,7 +3,7 @@ const elements = {
     dog: { btn: document.getElementById('btn-dog'), content: document.getElementById('content-dog') },
     joke: { btn: document.getElementById('btn-joke'), content: document.getElementById('content-joke') },
     user: { btn: document.getElementById('btn-user'), content: document.getElementById('content-user') },
-    uni: { btn: document.getElementById('btn-uni'), content: document.getElementById('content-uni') },
+    brew: { btn: document.getElementById('btn-brew'), content: document.getElementById('content-brew') },
     advice: { btn: document.getElementById('btn-advice'), content: document.getElementById('content-advice') },
     poke: { btn: document.getElementById('btn-poke'), content: document.getElementById('content-poke') }
 };
@@ -118,41 +118,34 @@ const fetchUser = async () => {
     }
 };
 
-// 4. University Finder (Stable API)
-const fetchUni = async () => {
-    const { btn, content } = elements.uni;
+// 4. Brewery Finder (Highly Stable API)
+const fetchBrew = async () => {
+    const { btn, content } = elements.brew;
     btn.disabled = true;
     showLoading(content);
     
     try {
-        const countries = ['United States', 'India', 'United Kingdom', 'Canada', 'Australia', 'Germany', 'France'];
-        const randomCountry = countries[Math.floor(Math.random() * countries.length)];
-        
-        const response = await fetch(`https://universities.hipolabs.com/search?country=${encodeURIComponent(randomCountry)}`);
+        const response = await fetch(`https://api.openbrewerydb.org/v1/breweries/random?size=3`);
         if (!response.ok) throw new Error('API Error');
-        const unis = await response.json();
+        const breweries = await response.json();
         
-        // Pick 3 random unis
-        const shuffled = unis.sort(() => 0.5 - Math.random()).slice(0, 3);
-        
-        const uniHtml = shuffled.map(uni => `
-            <div class="uni-item">
-                <span class="uni-name">${uni.name}</span>
-                <a href="${uni.web_pages[0]}" target="_blank" class="uni-link">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    Visit Website
-                </a>
+        const brewHtml = breweries.map(brew => `
+            <div class="brew-item">
+                <span class="brew-name">${brew.name}</span>
+                <div class="brew-meta">
+                    <span class="brew-badge">${brew.brewery_type}</span>
+                    <span>${brew.city}, ${brew.state || brew.country}</span>
+                </div>
             </div>
         `).join('');
         
         content.innerHTML = `
-            <div class="uni-container">
-                <div style="font-size:0.8rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.5rem;">Results for ${randomCountry}</div>
-                ${uniHtml}
+            <div class="brew-container">
+                ${brewHtml}
             </div>
         `;
     } catch (error) {
-        showError(content, 'Failed to fetch universities. Campus is closed.');
+        showError(content, 'Failed to fetch breweries. Tap is dry.');
     } finally {
         btn.disabled = false;
     }
@@ -213,6 +206,6 @@ const fetchPoke = async () => {
 elements.dog.btn.addEventListener('click', fetchDog);
 elements.joke.btn.addEventListener('click', fetchJoke);
 elements.user.btn.addEventListener('click', fetchUser);
-elements.uni.btn.addEventListener('click', fetchUni);
+elements.brew.btn.addEventListener('click', fetchBrew);
 elements.advice.btn.addEventListener('click', fetchAdvice);
 elements.poke.btn.addEventListener('click', fetchPoke);
