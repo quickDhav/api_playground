@@ -128,7 +128,7 @@ const fetchUni = async () => {
         const countries = ['United States', 'India', 'United Kingdom', 'Canada', 'Australia', 'Germany', 'France'];
         const randomCountry = countries[Math.floor(Math.random() * countries.length)];
         
-        const response = await fetch(`http://universities.hipolabs.com/search?country=${encodeURIComponent(randomCountry)}`);
+        const response = await fetch(`https://universities.hipolabs.com/search?country=${encodeURIComponent(randomCountry)}`);
         if (!response.ok) throw new Error('API Error');
         const unis = await response.json();
         
